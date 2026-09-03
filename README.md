@@ -78,7 +78,7 @@ Example Root
 ### test/example_folder/example.cpp
 
 ```cpp
-#include <jester/jester.hpp>
+#include <Jester/jester.hpp>
 
 // ASSERT - Fail test if the condition evaluates false.
 JEST(Test_Name_For_Assert) {

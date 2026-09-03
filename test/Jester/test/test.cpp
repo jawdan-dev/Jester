@@ -1,4 +1,4 @@
-#include <jester/jester.hpp>
+#include <Jester/jester.hpp>
 
 JEST(ASSERT) {
 	ASSERT(true);
