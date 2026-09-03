@@ -20,6 +20,11 @@ enable_testing()
 
 # The meat.
 function(jester_add_test_directory TEST_ROOT_DIR)
+	set(INCOMPATIBLE_VERSIONS 98 11 14 17)
+	if ((NOT DEFINED CMAKE_CXX_STANDARD) OR (CMAKE_CXX_STANDARD IN_LIST INCOMPATIBLE_VERSIONS))
+		set(CMAKE_CXX_STANDARD 20)
+	endif()
+
 	file(GLOB_RECURSE TEST_DIRECTORIES CONFIGURE_DEPENDS ${TEST_ROOT_DIR}/*.cpp)
 
 	message(STATUS "Jester Tests Found:")
