@@ -18,12 +18,12 @@ Jester::TestInstance::TestInstance(const void(p_func()), const char* p_test_name
 	exit(EXIT_FAILURE);
 }
 
-void Jester::test_assert(const char* p_line_prefix, bool p_condition, const char* p_condition_string) {
+void Jester::test_assert(const std::string& p_line_prefix, bool p_condition, const std::string& p_condition_string) {
 	if (p_condition)
 		return;
 	throw Exception("{0}: \"{1}\" evaluated to false.", p_line_prefix, p_condition_string);
 }
-void Jester::test_expect_throw(const char* p_line_prefix, std::function<void()> p_expression, const char* p_expression_string) {
+void Jester::test_expect_throw(const std::string& p_line_prefix, std::function<void()> p_expression, const std::string& p_expression_string) {
 	try {
 		p_expression();
 	} catch (std::exception exception) {

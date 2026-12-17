@@ -27,12 +27,12 @@ public:
 	TestInstance(const void(p_func()), const char* p_test_name);
 };
 
-void test_assert(const char* p_line_prefix, bool p_condition, const char* p_condition_string);
+void test_assert(const std::string& p_line_prefix, bool p_condition, const std::string& p_condition_string);
 template<typename T>
-void test_equal(const char* p_line_prefix, const T& p_a, const char* p_a_string, const T& p_b, const char* p_b_string);
+void test_equal(const std::string& p_line_prefix, const T& p_a, const std::string& p_a_string, const T& p_b, const std::string& p_b_string);
 template<typename T>
-void test_nequal(const char* p_line_prefix, const T& p_a, const char* p_a_string, const T& p_b, const char* p_b_string);
-void test_expect_throw(const char* p_line_prefix, std::function<void()> p_expression, const char* p_expression_string);
+void test_nequal(const std::string& p_line_prefix, const T& p_a, const std::string& p_a_string, const T& p_b, const std::string& p_b_string);
+void test_expect_throw(const std::string& p_line_prefix, std::function<void()> p_expression, const std::string& p_expression_string);
 }
 
 #define JEST(p_test_name)                                                                                           \
