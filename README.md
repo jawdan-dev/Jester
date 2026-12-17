@@ -35,10 +35,10 @@ Configurable options for *Jester* include the following.
 
 ```CMake
 # Settable Options.
-set(JESTER_INCLUDE ${INCLUDE_FILES}) 			# Include files/directories
-set(JESTER_SOURCES ${SOURCE_FILES}) 			# List of source files (via GLOB etc)
-set(JESTER_LIBRARIES ${LINK_LIBRARIES})			# Libraries
-set(JESTER_LINK_OPTIONS ${LINK_OPTIONS})		# Link options
+set(JESTER_INCLUDE ${INCLUDE_FILES}) 		# Include files/directories
+set(JESTER_SOURCES ${SOURCE_FILES}) 		# List of source files (via GLOB etc)
+set(JESTER_LIBRARIES ${LINK_LIBRARIES})		# Libraries
+set(JESTER_LINK_OPTIONS ${LINK_OPTIONS})	# Link options
 set(JESTER_COMPILE_OPTIONS ${COMPILE_OPTIONS})	# Compiler options
 ```
 
@@ -115,6 +115,7 @@ file(GLOB_RECURSE SOURCE_FILES ${CMAKE_CURRENT_LIST_DIR}/source/*.cpp)
 #add_executable(${PROJECT_NAME} ${SOURCE_FILES})
 #target_include_directories(${PROJECT_NAME} PRIVATE ${INCLUDE_FILES})
 
+# --------------------------------------
 
 # Setting up Jester.
 include(Jester)
