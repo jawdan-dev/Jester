@@ -2,11 +2,11 @@ cmake_minimum_required(VERSION 3.29)
 project(Jester)
 
 # Configurables.
-set(JESTER_SOURCES ${JESTER_SOURCES})
-set(JESTER_INCLUDE ${JESTER_INCLUDE})
-set(JESTER_LIBRARIES ${JESTER_LIBRARIES})
-set(JESTER_LINK_OPTIONS ${JESTER_LINK_OPTIONS})
-set(JESTER_COMPILE_OPTIONS ${JESTER_COMPILE_OPTIONS})
+set(JESTER_SOURCES ${JESTER_SOURCES} PARENT_SCOPE)
+set(JESTER_INCLUDE ${JESTER_INCLUDE} PARENT_SCOPE)
+set(JESTER_LIBRARIES ${JESTER_LIBRARIES} PARENT_SCOPE)
+set(JESTER_LINK_OPTIONS ${JESTER_LINK_OPTIONS} PARENT_SCOPE)
+set(JESTER_COMPILE_OPTIONS ${JESTER_COMPILE_OPTIONS} PARENT_SCOPE)
 
 # Test Guard.
 include(CTest)
@@ -40,13 +40,35 @@ function(jester_add_test_directory TEST_ROOT_DIR)
 		set(JESTER_INTERNAL_INCLUDE ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/include/)
 
 		add_executable(${TEST_TARGET} ${TEST_SOURCE_FILE})
-		target_sources(${TEST_TARGET} PRIVATE ${JESTER_SOURCES} ${JESTER_INTERNAL_SOURCES})
-		target_include_directories(${TEST_TARGET} PRIVATE ${JESTER_INCLUDE} ${JESTER_INTERNAL_INCLUDE})
 
-		target_link_libraries(${TEST_TARGET} PRIVATE ${JESTER_LIBRARIES})
-		target_link_options(${TEST_TARGET} PRIVATE ${JESTER_LINK_OPTIONS} -Wl,--wrap=main -coverage)
-		target_compile_options(${TEST_TARGET} PRIVATE ${JESTER_COMPILE_OPTIONS} -coverage)
+		# Internal setup.
+		target_sources(${TEST_TARGET} PRIVATE ${JESTER_INTERNAL_SOURCES})
+		target_include_directories(${TEST_TARGET} PRIVATE ${JESTER_INTERNAL_INCLUDE})
+		target_link_options(${TEST_TARGET} PRIVATE -Wl,--wrap=main -coverage)
+		target_compile_options(${TEST_TARGET} PRIVATE -coverage)
 
+		# External setup.
+		if(JESTER_SOURCES)
+			target_sources(${TEST_TARGET} PRIVATE ${JESTER_SOURCES})
+		endif()
+
+		if(JESTER_INCLUDE)
+			target_include_directories(${TEST_TARGET} PRIVATE ${JESTER_INCLUDE})
+		endif()
+
+		if(JESTER_LIBRARIES)
+			target_link_libraries(${TEST_TARGET} PRIVATE ${JESTER_LIBRARIES})
+		endif()
+
+		if(JESTER_LINK_OPTIONS)
+			target_link_options(${TEST_TARGET} PRIVATE ${JESTER_LINK_OPTIONS})
+		endif()
+
+		if(JESTER_COMPILE_OPTIONS)
+			target_compile_options(${TEST_TARGET} PRIVATE ${JESTER_COMPILE_OPTIONS})
+		endif()
+
+		# Test.
 		add_test(NAME ${TEST_NAME} COMMAND ${TEST_TARGET})
 		message(STATUS "  ${TEST_NAME} - ${TEST_RELATIVE_PATH}")
 	endforeach()
